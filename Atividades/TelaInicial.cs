@@ -12,23 +12,40 @@ namespace Atividades
             string Usuario = txtLogin.Text;
             string Senha = txtSenha.Text;
 
-            if (Usuario == "admin" && Senha == "1234")
-            {
-                MessageBox.Show("Seja Bem-Vindo! " + Usuario);
-                Calculadora calcular = new Calculadora();
-                calcular.ShowDialog();
-            }
-            else
-            {
-                MessageBox.Show("Úsuario ou senha incorretos!",
-                    "Atenção",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+            string[] linhas = File.ReadAllLines("usuarios.txt");
 
-                txtLogin.Focus();
-                txtSenha.Text = "";
-
+            foreach (string linha in linhas)
+            {
+                string[] dados = linha.Split(';');
+                if (dados.Length >= 2)
+                {
+                    if (dados[0] == Usuario && dados[1] == Senha)
+                    {
+                        MessageBox.Show("Seja Bem-Vindo! " + Usuario);
+                        Calculadora calcular = new Calculadora();
+                        calcular.ShowDialog();
+                        return;
+                    }
+                }
+                /*if (Usuario == "admin" && Senha == "1234")
+                {
+                    MessageBox.Show("Seja Bem-Vindo! " + Usuario);
+                    Calculadora calcular = new Calculadora();
+                    calcular.ShowDialog();
+                }*/
             }
+               
+                {
+                    MessageBox.Show("Úsuario ou senha incorretos!",
+                        "Atenção",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+
+                    txtLogin.Focus();
+                    txtSenha.Text = "";
+
+                }
+            
         }
         private void btnCadastrar_Click_2(object sender, EventArgs e)
         {

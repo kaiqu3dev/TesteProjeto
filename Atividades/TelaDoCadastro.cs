@@ -36,6 +36,7 @@ namespace Atividades
             {
                 e.Cancel = true;
                 errorProvider1.SetError(txtIdade, "Idade inválida");
+                return;
             }
             if (idade < 0)
             {
@@ -154,9 +155,15 @@ namespace Atividades
                     "Idade: " + txtIdade.Text + "\n" +
                     "Telefone: " + mskTelefone.Text + "\n" +
                     "Email: " + txtEmail.Text + "\n" +
-                    "Senha: " + txtSenha.Text + "\n" +
+                    "Senha:********"  + "\n" +
                     "Endereço: " + txtEndereco.Text + "\n" +
                     "Estado Civil: " + cbbeCivil.Text;
+                
+
+                StreamWriter sw = new StreamWriter("usuarios.txt", true);
+                sw.WriteLine(txtNome.Text + ";" + txtSenha.Text);
+                sw.Close();
+
 
                 MessageBox.Show(mensagem, "Cadastrado com Sucesso!",
                     MessageBoxButtons.OK,
